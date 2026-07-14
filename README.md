@@ -74,8 +74,8 @@ cp .env.example .env
 Edit `.env`:
 
 ```env
-BINANCE_API_KEY=your_testnet_api_key_here
-BINANCE_API_SECRET=your_testnet_api_secret_here
+BINANCE_API_KEY=your_api_key
+BINANCE_SECRET_KEY=your_secret_key
 ```
 
 Generate Testnet keys from [Binance Futures Testnet](https://testnet.binancefuture.com) (API Management).
@@ -105,13 +105,13 @@ python cli.py --symbol BTCUSDT --side SELL --type MARKET --quantity 0.001
 ### Limit buy
 
 ```bash
-python cli.py --symbol ETHUSDT --side BUY --type LIMIT --quantity 0.01 --price 2000
+python cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.001 --price 95000
 ```
 
 ### Limit sell
 
 ```bash
-python cli.py --symbol ETHUSDT --side SELL --type LIMIT --quantity 0.01 --price 5000
+python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 95000
 ```
 
 ### Expected output (success)
@@ -168,7 +168,7 @@ Each line includes a timestamp, level, logger name, and message.
 
 1. **Environment**: Targets Binance **USDT-M Futures Testnet** only. Default base URL is `https://testnet.binancefuture.com` as specified for this project.
 2. **Host migration**: Binance has historically moved demo/testnet Futures hosts (for example toward `https://demo-fapi.binance.com`). If the classic host fails DNS or TLS, set `BINANCE_FUTURES_BASE_URL` to the working demo host and use keys issued for that environment.
-3. **Credentials**: Keys in `.env` must belong to the same environment as `BINANCE_FUTURES_BASE_URL`. Production mainnet keys will not work.
+3. **Credentials**: Keys in `.env` must belong to the same environment as `BINANCE_FUTURES_BASE_URL`. Production mainnet keys will not work. The CLI accepts `BINANCE_SECRET_KEY` and also keeps backward compatibility with `BINANCE_API_SECRET`.
 4. **Filters**: This bot validates types and positivity locally but does **not** enforce exchange LOT_SIZE / PRICE_FILTER step sizes. Orders that violate Binance filters return an API error (logged and printed).
 5. **Position mode**: Assumes one-way position mode on the Testnet account (default for many new accounts). Hedge-mode dual-side orders are not implemented.
 6. **LIMIT time in force**: LIMIT orders are sent as **GTC**.

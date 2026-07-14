@@ -41,12 +41,16 @@ def _load_env() -> None:
 def _require_credentials() -> tuple[str, str]:
     """Read API key/secret from the environment."""
     api_key = (os.getenv("BINANCE_API_KEY") or "").strip()
-    api_secret = (os.getenv("BINANCE_API_SECRET") or "").strip()
+    api_secret = (
+        os.getenv("BINANCE_SECRET_KEY")
+        or os.getenv("BINANCE_API_SECRET")
+        or ""
+    ).strip()
 
     if not api_key or not api_secret:
         raise CredentialsError(
             "Missing Binance credentials. Set BINANCE_API_KEY and "
-            "BINANCE_API_SECRET in a .env file (see .env.example)."
+            "BINANCE_SECRET_KEY in a .env file (see .env.example)."
         )
 
     if api_key.startswith("your_") or api_secret.startswith("your_"):
